@@ -1,0 +1,90 @@
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
+import { services, portfolio, business } from '../data/site';
+import { ContactForm } from '../components/Shared';
+import { useLang } from '../i18n';
+
+export default function Home() {
+  const { t, r } = useLang();
+  return <>
+    <section className="hero">
+      <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1800&q=90" aria-hidden="true"><source src="/hero.mp4" type="video/mp4" /></video>
+      <div className="hero-overlay" />
+      <div className="hero-copy">
+        <span className="eyebrow">{t('PHOTOGRAPHY · CINEMATOGRAPHY · TIRUPPUR')}</span>
+        <h1>{r('Every picture\nholds a *feeling.*')}</h1>
+        <p>{t('All types of photo and video services under one roof. Life moves beautifully fast. We are here to help you keep the moments that matter.')}</p>
+        <div className="hero-actions">
+          <Link className="button button-light" to="/portfolio">{t('Explore our work')} <ArrowUpRight size={16} /></Link>
+          <Link className="text-link" to="/services">{t('Discover what we do')}</Link>
+        </div>
+      </div>
+      <span className="image-note">{t('THE BEGINNING OF YOUR STORY')}</span>
+      <a className="scroll-cue" href="#intro"><ArrowDown size={15} /> {t('SCROLL TO EXPLORE')}</a>
+    </section>
+
+    <section className="intro section-pad" id="intro">
+      <span className="eyebrow">{t('A LITTLE ABOUT US')}</span>
+      <div>
+        <h2>{r('More than photographs.\n*Memories with meaning.*')}</h2>
+        <p>{t("Since 2015, PICSTORY has been documenting life's milestones with a thoughtful eye and a personal touch. We create photography and films of every kind, from grand celebrations to beautifully ordinary moments, because we believe every story deserves to be remembered.")}</p>
+        <Link className="text-link" to="/about">{t('Get to know PICSTORY')} <ArrowUpRight size={15} /></Link>
+      </div>
+      <span className="intro-year">{t('EST. 2015')}</span>
+    </section>
+
+    <section className="services-section section-pad">
+      <div className="section-heading">
+        <div><span className="eyebrow">{t('WHAT WE DO')}</span><h2>{r('Made of moments.\n*Made to last.*')}</h2></div>
+        <Link className="text-link" to="/services">{t('All services')} <ArrowUpRight size={15} /></Link>
+      </div>
+      <div className="service-grid">
+        {services.slice(0, 4).map((s, i) => (
+          <Link to="/services" className="service-card" key={s.title}>
+            <div className="service-image"><img src={s.image} alt={t(s.title)} /><span>0{i + 1}</span></div>
+            <h3>{t(s.title)}<ArrowUpRight size={16} /></h3>
+            <p>{t(s.desc)}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+
+    <section className="portfolio-preview section-pad">
+      <div className="section-heading">
+        <div><span className="eyebrow">{t('SELECTED STORIES')}</span><h2>{r('A glimpse through\n*our lens.*')}</h2></div>
+        <Link className="text-link" to="/portfolio">{t('View the portfolio')} <ArrowUpRight size={15} /></Link>
+      </div>
+      <div className="preview-grid">
+        {portfolio.slice(0, 3).map((p, i) => (
+          <Link to="/portfolio" className={`preview-item preview-${i + 1}`} key={p.title}>
+            <img src={p.image} alt={t(p.title)} /><span>{t(p.category)} / {t(p.title)}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+
+    <section className="promise section-pad">
+      <div className="promise-image"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=85" alt="" /></div>
+      <div className="promise-copy">
+        <span className="eyebrow">{t('THE PICSTORY APPROACH')}</span>
+        <h2>{r('Present in the moment.\n*Thoughtful behind the lens.*')}</h2>
+        <p>{t('We take time to understand your people, your plans and what matters most. The result is imagery that feels natural, personal and unmistakably yours.')}</p>
+        <Link className="text-link" to="/about">{t('Why PICSTORY')} <ArrowUpRight size={15} /></Link>
+      </div>
+    </section>
+
+    <section className="home-contact section-pad" id="enquire">
+      <div className="home-contact-copy">
+        <span className="eyebrow">{t("LET'S MAKE IT LAST")}</span>
+        <h2>{r("Your moments are one of a kind.\n*Let's tell the story.*")}</h2>
+        <p>{t("Share your date and what you're planning. We'll get back to you quickly to talk through the details.")}</p>
+        <ul>
+          <li><Phone size={16} /><a href={`tel:${business.phone}`}>{business.phone}</a></li>
+          <li><Mail size={16} /><a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li><MapPin size={16} /><span>{t('Tiruppur, Tamil Nadu')}</span></li>
+        </ul>
+      </div>
+      <ContactForm id="home-form" />
+    </section>
+  </>;
+}
