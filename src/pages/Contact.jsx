@@ -12,7 +12,7 @@ export default function Contact() {
       <aside className="contact-details">
         <span className="eyebrow">{t('VISIT OR CONNECT')}</span>
         <div className="detail"><MapPin /><div><b>{t('Our studio')}</b><p>{business.address}</p><a href={business.map} target="_blank" rel="noreferrer">{t('Get directions ↗')}</a></div></div>
-        <div className="detail"><Phone /><div><b>{t('Call / WhatsApp')}</b><p><a href={`tel:${business.phone}`}>{business.phone}</a><br /><a href={`tel:${business.alternate}`}>{business.alternate}</a></p></div></div>
+        <div className="detail"><Phone /><div><b>{t('Call / WhatsApp')}</b><p><a href={`tel:${business.phone.replace(/\s/g,'')}`}>{business.phone}</a><br /><a href={`tel:${business.alternate.replace(/\s/g,'')}`}>{business.alternate}</a></p></div></div>
         <div className="detail"><Mail /><div><b>{t('Email')}</b><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>
         <div className="detail"><Clock /><div><b>{t('Working hours')}</b><p>{t(business.hours)}</p></div></div>
         <a className="map-link" href={business.map} target="_blank" rel="noreferrer">{t('Open Google Maps')} <ArrowUpRight size={15} /></a>

@@ -1,5 +1,5 @@
 export const business = {
-  name: 'PICSTORY', tagline: 'Freeze your memories.', taglineTa: 'உங்கள் நினைவுகளை உறைய வையுங்கள்.', phone: '9952327218', whatsapp: '9952327218', alternate: '9363424312',
+  name: 'PICSTORY', tagline: 'Freeze your memories.', taglineTa: 'உங்கள் நினைவுகளை உறைய வையுங்கள்.', phone: '+91 9952327218', whatsapp: '9952327218', alternate: '+91 9363424312',
   email: 'picstory.pv@gmail.com', address: 'MLR Tower, Pongupalayam Road, Kanakkampalayam Pirivu, Tiruppur – 641 666',
   hours: 'Every day · 10:00 AM – 9:00 PM', map: 'https://www.google.com/maps/place/PICSTORY/@11.1834463,77.353142,16.75z/data=!4m6!3m5!1s0x3ba9051d1c228a05:0x47563f0d841839d2!8m2!3d11.1842463!4d77.3514479!16s%2Fg%2F11k9hb1phx', instagram: 'https://www.instagram.com/thisispicstory/', youtube: 'https://www.youtube.com/@thisispicstory'
 };

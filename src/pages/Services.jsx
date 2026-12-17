@@ -10,7 +10,7 @@ export default function Services() {
     <PageIntro kicker="WHAT WE CAN CREATE TOGETHER" title={'Your moments.\n*Our point of view.*'} description="From once-in-a-lifetime celebrations to the everyday milestones worth holding onto, find the right way to tell your story." />
     <section className="all-services section-pad">
       {services.map((s, i) => (
-        <article className="service-row" key={s.title}>
+        <article className="service-row" key={s.title} id={s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}>
           <div className="service-row-image"><img src={s.image} alt={t(s.title)} /></div>
           <div className="service-row-copy">
             <span className="eyebrow">{t('SERVICE')} 0{i + 1}</span>

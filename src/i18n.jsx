@@ -48,6 +48,8 @@ const ta = {
   "Wedding photography": "திருமண புகைப்படம்", "Wedding cinematography": "திருமண ஒளிப்பதிவு", "Pre-wedding": "திருமணத்திற்கு முந்தைய படப்பிடிப்பு",
   "Maternity / Baby": "மகப்பேறு / குழந்தைகள்", "Event photography": "நிகழ்வு புகைப்படம்", "Other": "மற்றவை",
   "Event date": "நிகழ்வு தேதி", "Tell us a little more": "இன்னும் சிறிது சொல்லுங்கள்", "Venue, occasion, questions...": "இடம், நிகழ்வு, கேள்விகள்...",
+  "Email address": "மின்னஞ்சல் முகவரி", "Mobile number": "மொபைல் எண்", "Your mobile number": "உங்கள் மொபைல் எண்", "Location": "இடம்", "City or venue": "ஊர் அல்லது இடம்",
+  "Enquiry submitted!": "விசாரணை சமர்ப்பிக்கப்பட்டது!", "thank you! We have received your details and will get in touch with you soon.": "நன்றி! உங்கள் விவரங்களைப் பெற்றோம். விரைவில் உங்களைத் தொடர்பு கொள்வோம்.", "Close": "மூடு",
   "Send on WhatsApp": "வாட்ஸ்அப்பில் அனுப்புங்கள்", "Send by email": "மின்னஞ்சலில் அனுப்புங்கள்",
   "This form opens WhatsApp or your email app with your enquiry details. Nothing is stored on this website.": "இந்த படிவம் உங்கள் விவரங்களுடன் வாட்ஸ்அப் அல்லது மின்னஞ்சலைத் திறக்கும். இந்த இணையதளத்தில் எதுவும் சேமிக்கப்படாது.",
   // services

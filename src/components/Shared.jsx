@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail, Check } from 'lucide-react';
 import { business } from '../data/site';
 import { useLang } from '../i18n';
 
@@ -59,41 +60,65 @@ export function CTA({ title = 'Have a story in mind?', text = 'Tell us what you 
   );
 }
 
+const emptyForm = { name: '', email: '', phone: '', location: '', date: '', service: '', message: '' };
+
 export function ContactForm({ id }) {
   const { t } = useLang();
-  const [form, setForm] = useState({ name: '', phone: '', service: '', date: '', message: '' });
+  const [form, setForm] = useState(emptyForm);
+  const [done, setDone] = useState(null);
+  const ref = useRef(null);
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const text = () =>
-    `Hello PICSTORY!\nName: ${form.name}\nPhone: ${form.phone}\nService: ${form.service}\nEvent date: ${form.date || 'Not decided'}\nMessage: ${form.message}`;
-  const submit = (e) => {
+    `Hello PICSTORY!\nName: ${form.name}\nEmail: ${form.email}\nMobile: ${form.phone}\nLocation: ${form.location}\nService: ${form.service}\nEvent date: ${form.date || 'Not decided'}\nMessage: ${form.message || '-'}`;
+  const finish = (via) => { setDone({ name: form.name, via }); setForm(emptyForm); };
+  const sendWhatsApp = (e) => {
     e.preventDefault();
     window.open(`https://wa.me/91${business.whatsapp}?text=${encodeURIComponent(text())}`, '_blank', 'noopener,noreferrer');
+    finish('whatsapp');
   };
   const sendEmail = () => {
-    if (!form.name || !form.phone) return document.getElementById(`${id}-name`)?.reportValidity();
+    if (!ref.current.reportValidity()) return;
     window.location.href = `mailto:${business.email}?subject=${encodeURIComponent('Enquiry from ' + form.name)}&body=${encodeURIComponent(text())}`;
+    finish('email');
   };
+  useEffect(() => {
+    if (!done) return;
+    const esc = (e) => e.key === 'Escape' && setDone(null);
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [done]);
+  const services = ['Wedding photography', 'Wedding cinematography', 'Pre-wedding', 'Maternity / Baby', 'Event photography', 'Other'];
   return (
-    <form className="contact-form" onSubmit={submit} id={id}>
-      <span className="eyebrow">{t("SEND AN ENQUIRY")}</span>
-      <label>{t("Your name")}<input id={`${id}-name`} required name="name" value={form.name} onChange={update} placeholder={t("Enter your name")} /></label>
-      <label>{t("Phone number")}<input required name="phone" type="tel" value={form.phone} onChange={update} placeholder={t("Your contact number")} /></label>
-      <label>{t("What are you looking for?")}
-        <select required name="service" value={form.service} onChange={update}>
-          <option value="">{t("Choose a service")}</option>
-          <option value="Wedding photography">{t("Wedding photography")}</option>
-          <option value="Wedding cinematography">{t("Wedding cinematography")}</option>
-          <option value="Pre-wedding">{t("Pre-wedding")}</option>
-          <option value="Maternity / Baby">{t("Maternity / Baby")}</option>
-          <option value="Event photography">{t("Event photography")}</option>
-          <option value="Other">{t("Other")}</option>
-        </select>
-      </label>
-      <label>{t("Event date")}<input name="date" type="date" value={form.date} onChange={update} /></label>
-      <label className="full">{t("Tell us a little more")}<textarea name="message" rows="4" value={form.message} onChange={update} placeholder={t("Venue, occasion, questions...")} /></label>
-      <button className="button button-dark button-wa" type="submit"><WhatsappIcon size={17} color="#fff" /> {t("Send on WhatsApp")}</button>
-      <button className="button button-outline" type="button" onClick={sendEmail}><Mail size={16} /> {t("Send by email")}</button>
-      <small className="form-note">{t("This form opens WhatsApp or your email app with your enquiry details. Nothing is stored on this website.")}</small>
-    </form>
+    <>
+      <form className="contact-form" onSubmit={sendWhatsApp} id={id} ref={ref}>
+        <span className="eyebrow">{t('SEND AN ENQUIRY')}</span>
+        <label>{t('Your name')}<input required name="name" autoComplete="name" value={form.name} onChange={update} placeholder={t('Enter your name')} /></label>
+        <label>{t('Email address')}<input required name="email" type="email" autoComplete="email" value={form.email} onChange={update} placeholder="name@example.com" /></label>
+        <label>{t('Mobile number')}<input required name="phone" type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9+\s\-]{10,15}" title="10 to 15 digits" value={form.phone} onChange={update} placeholder={t('Your mobile number')} /></label>
+        <label>{t('Location')}<input required name="location" value={form.location} onChange={update} placeholder={t('City or venue')} /></label>
+        <label>{t('Event date')}<input required name="date" type="date" value={form.date} onChange={update} /></label>
+        <label>{t('What are you looking for?')}
+          <select required name="service" value={form.service} onChange={update}>
+            <option value="">{t('Choose a service')}</option>
+            {services.map((o) => <option key={o} value={o}>{t(o)}</option>)}
+          </select>
+        </label>
+        <label className="full">{t('Tell us a little more')}<textarea name="message" rows="4" value={form.message} onChange={update} placeholder={t('Venue, occasion, questions...')} /></label>
+        <button className="button button-dark button-wa" type="submit"><WhatsappIcon size={17} color="#fff" /> {t('Send on WhatsApp')}</button>
+        <button className="button button-outline" type="button" onClick={sendEmail}><Mail size={16} /> {t('Send by email')}</button>
+        <small className="form-note">{t('This form opens WhatsApp or your email app with your enquiry details. Nothing is stored on this website.')}</small>
+      </form>
+      {done && createPortal(
+        <div className="modal" role="dialog" aria-modal="true" onClick={() => setDone(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <span className="modal-icon"><Check size={34} /></span>
+            <h3>{t('Enquiry submitted!')}</h3>
+            <p>{done.name ? `${done.name}, ` : ''}{t('thank you! We have received your details and will get in touch with you soon.')}</p>
+            <button className="button button-dark" onClick={() => setDone(null)} autoFocus>{t('Close')}</button>
+          </div>
+        </div>,
+        document.body
+      )}
+    </>
   );
 }

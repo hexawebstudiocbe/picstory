@@ -79,7 +79,7 @@ export default function Home() {
         <h2>{r("Your moments are one of a kind.\n*Let's tell the story.*")}</h2>
         <p>{t("Share your date and what you're planning. We'll get back to you quickly to talk through the details.")}</p>
         <ul>
-          <li><Phone size={16} /><a href={`tel:${business.phone}`}>{business.phone}</a></li>
+          <li><Phone size={16} /><a href={`tel:${business.phone.replace(/\s/g,'')}`}>{business.phone}</a></li>
           <li><Mail size={16} /><a href={`mailto:${business.email}`}>{business.email}</a></li>
           <li><MapPin size={16} /><span>{t('Tiruppur, Tamil Nadu')}</span></li>
         </ul>
