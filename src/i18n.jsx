@@ -50,6 +50,7 @@ const ta = {
   "Event date": "நிகழ்வு தேதி", "Tell us a little more": "இன்னும் சிறிது சொல்லுங்கள்", "Venue, occasion, questions...": "இடம், நிகழ்வு, கேள்விகள்...",
   "Email address": "மின்னஞ்சல் முகவரி", "Mobile number": "மொபைல் எண்", "Your mobile number": "உங்கள் மொபைல் எண்", "Location": "இடம்", "City or venue": "ஊர் அல்லது இடம்",
   "Enquiry submitted!": "விசாரணை சமர்ப்பிக்கப்பட்டது!", "thank you! We have received your details and will get in touch with you soon.": "நன்றி! உங்கள் விவரங்களைப் பெற்றோம். விரைவில் உங்களைத் தொடர்பு கொள்வோம்.", "Close": "மூடு",
+  "CLIENT STORIES": "வாடிக்கையாளர் கதைகள்", "Kind words from\n*our clients.*": "எங்கள் வாடிக்கையாளர்களின்\n*அன்பான வார்த்தைகள்.*", "Read all reviews on Google": "கூகுளில் அனைத்து மதிப்புரைகளையும் படிக்க", "Google review": "கூகுள் மதிப்புரை",
   "Send on WhatsApp": "வாட்ஸ்அப்பில் அனுப்புங்கள்", "Send by email": "மின்னஞ்சலில் அனுப்புங்கள்",
   "This form opens WhatsApp or your email app with your enquiry details. Nothing is stored on this website.": "இந்த படிவம் உங்கள் விவரங்களுடன் வாட்ஸ்அப் அல்லது மின்னஞ்சலைத் திறக்கும். இந்த இணையதளத்தில் எதுவும் சேமிக்கப்படாது.",
   // services
@@ -69,7 +70,8 @@ const ta = {
   "A COLLECTION OF MOMENTS": "தருணங்களின் தொகுப்பு",
   "Stories, seen\n*through our lens.*": "எங்கள் லென்ஸ் வழியே\n*பார்த்த கதைகள்.*",
   "A selection of celebrations, connections and little moments we've had the joy of documenting.": "நாங்கள் மகிழ்ச்சியுடன் பதிவு செய்த கொண்டாட்டங்கள், உறவுகள், சிறு தருணங்களின் தேர்வு.",
-  "All": "அனைத்தும்", "Weddings": "திருமணங்கள்", "Couples": "ஜோடிகள்", "Maternity": "மகப்பேறு", "Films": "திரைப்படங்கள்",
+  "All": "அனைத்தும்", "Weddings": "திருமணங்கள்", "Events": "நிகழ்வுகள்", "Baby & Maternity": "குழந்தைகள் & மகப்பேறு", "Outdoor": "வெளிப்புறம்", "360° Views": "360° காட்சிகள்",
+  "Watch more on our YouTube channel": "எங்கள் யூடியூப் சேனலில் மேலும் பாருங்கள்",
   "A day to remember": "மறக்க முடியாத நாள்", "The quiet in-between": "அமைதியான இடைவெளி", "Celebration in motion": "இயக்கத்தில் கொண்டாட்டம்",
   "A new beginning": "புதிய தொடக்கம்", "Golden hour together": "ஒன்றாக பொன்மாலை", "The wedding film": "திருமணத் திரைப்படம்",
   // packages

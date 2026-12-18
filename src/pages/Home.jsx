@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
-import { services, portfolio, business } from '../data/site';
+import { ArrowDown, ArrowUpRight, Phone, Mail, MapPin, Star } from 'lucide-react';
+import { services, portfolio, business, testimonials } from '../data/site';
 import { ContactForm } from '../components/Shared';
 import { useLang } from '../i18n';
 
 export default function Home() {
   const { t, r } = useLang();
+  // random order on each visit
+  const [reviews] = useState(() => [...testimonials].sort(() => Math.random() - 0.5));
   return <>
     <section className="hero">
       <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1800&q=90" aria-hidden="true"><source src="/hero.mp4" type="video/mp4" /></video>
@@ -57,7 +60,7 @@ export default function Home() {
       <div className="preview-grid">
         {portfolio.slice(0, 3).map((p, i) => (
           <Link to="/portfolio" className={`preview-item preview-${i + 1}`} key={p.title}>
-            <img src={p.image} alt={t(p.title)} /><span>{t(p.category)} / {t(p.title)}</span>
+            <img src={p.image} onError={(e) => { e.currentTarget.src = p.fallback; }} alt={t(p.title)} /><span>{t(p.category)} / {t(p.title)}</span>
           </Link>
         ))}
       </div>
@@ -72,6 +75,26 @@ export default function Home() {
         <Link className="text-link" to="/about">{t('Why PICSTORY')} <ArrowUpRight size={15} /></Link>
       </div>
     </section>
+
+    {testimonials.length > 0 && (
+      <section className="testimonials section-pad">
+        <div className="section-heading">
+          <div><span className="eyebrow">{t('CLIENT STORIES')}</span><h2>{r('Kind words from\n*our clients.*')}</h2></div>
+          <a className="text-link" href={business.map} target="_blank" rel="noreferrer">{t('Read all reviews on Google')} <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="marquee">
+          <div className="marquee-track" style={{ '--n': reviews.length }}>
+            {[...reviews, ...reviews].map((x, i) => (
+              <figure className="testimonial-card" key={i} aria-hidden={i >= reviews.length || undefined}>
+                {x.rating && <div className="stars" aria-label={`${x.rating} out of 5`}>{Array.from({ length: x.rating }, (_, k) => <Star key={k} size={16} fill="currentColor" />)}</div>}
+                <blockquote>{x.text}</blockquote>
+                <figcaption><span className="avatar">{x.name.trim()[0]}</span><div><b>{x.name}</b><small>{t('Google review')}{x.date ? ` · ${x.date}` : ''}</small></div></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     <section className="home-contact section-pad" id="enquire">
       <div className="home-contact-copy">
