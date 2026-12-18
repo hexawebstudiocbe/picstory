@@ -103,7 +103,7 @@ export function ContactForm({ id }) {
             {services.map((o) => <option key={o} value={o}>{t(o)}</option>)}
           </select>
         </label>
-        <label className="full">{t('Tell us a little more')}<textarea name="message" rows="4" value={form.message} onChange={update} placeholder={t('Venue, occasion, questions...')} /></label>
+        <label className="full">{t('Tell us a little more')}<textarea name="message" rows="3" value={form.message} onChange={update} placeholder={t('Venue, occasion, questions...')} /></label>
         <button className="button button-dark button-wa" type="submit"><WhatsappIcon size={17} color="#fff" /> {t('Send on WhatsApp')}</button>
         <button className="button button-outline" type="button" onClick={sendEmail}><Mail size={16} /> {t('Send by email')}</button>
         <small className="form-note">{t('This form opens WhatsApp or your email app with your enquiry details. Nothing is stored on this website.')}</small>

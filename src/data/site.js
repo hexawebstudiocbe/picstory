@@ -1,7 +1,7 @@
 export const business = {
   name: 'PICSTORY', tagline: 'Freeze your memories.', taglineTa: 'உங்கள் நினைவுகளை உறைய வையுங்கள்.', phone: '+91 9952327218', whatsapp: '9952327218', alternate: '+91 9363424312',
   email: 'picstory.pv@gmail.com', address: 'MLR Tower, Pongupalayam Road, Kanakkampalayam Pirivu, Tiruppur – 641 666',
-  hours: 'Every day · 10:00 AM – 9:00 PM', map: 'https://www.google.com/maps/place/PICSTORY/@11.1834463,77.353142,16.75z/data=!4m6!3m5!1s0x3ba9051d1c228a05:0x47563f0d841839d2!8m2!3d11.1842463!4d77.3514479!16s%2Fg%2F11k9hb1phx', instagram: 'https://www.instagram.com/thisispicstory/', youtube: 'https://www.youtube.com/@thisispicstory'
+  hours: 'Every day · 10:00 AM – 8:00 PM', map: 'https://www.google.com/maps/search/?api=1&query=11.1842463,77.3514479', reviews: 'https://maps.google.com/?cid=5140365351973304786', rating: null, ratingCount: null, instagram: 'https://www.instagram.com/thisispicstory/', youtube: 'https://www.youtube.com/@thisispicstory'
 };
 // Replace these sample image URLs with the client's approved photographs before launch.
 export const services = [
@@ -34,10 +34,18 @@ const yt = [
 ];
 export const portfolio = yt.map((v) => ({ ...v, type: 'video', video: v.id, image: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, fallback: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` }));
 export const packages = [
-  { name: 'Classic', note: 'Timeless coverage of your celebration', items: ['Traditional photography', 'Traditional videography', 'Edited digital photographs', 'Classic album'], price: 'Request a quote' },
+  { name: 'Classic', note: 'Coverage of your celebration', items: ['Traditional photography', 'Traditional videography', 'Edited digital videography', 'Classic album'], price: 'Request a quote' },
   { name: 'Premium', note: 'Photography and film, beautifully balanced', items: ['Candid & traditional photography', 'Traditional video + cinematic film', 'Social media reels', 'Premium album'], price: 'Request a quote', featured: true },
   { name: 'Signature', note: 'A fuller team for a fuller story', items: ['Expanded candid & traditional crew', 'Cinematic film & reels', 'Complimentary outdoor couple shoot', 'Signature album'], price: 'Request a quote' },
   { name: 'Luxury', note: 'The most complete PICSTORY experience', items: ['Our largest crew & creative lead', 'Cinematic film, reels & highlights', 'Drone aerial coverage', 'Magazine album & full-day outdoor shoot'], price: 'Request a quote' }
+];
+export const priceGuide = [
+  ['Traditional photography', '₹6,000 – ₹17,000'],
+  ['Traditional videography', '₹8,000 – ₹25,000'],
+  ['Candid photography', '₹12,000 – ₹27,000'],
+  ['Cinematic film & reels', '₹15,000 – ₹35,000'],
+  ['Drone aerial coverage', '₹8,000 – ₹20,000'],
+  ['Album (per sheet)', '₹400 – ₹1,000']
 ];
 export const addons = ['Drone aerial coverage', 'Pre-wedding / outdoor shoot', 'Additional photographer or videographer', 'Same-day teaser reel', 'Extra albums & prints', 'Private online gallery', 'Digital invitations', 'Travel outside Tiruppur'];
 export const process = [

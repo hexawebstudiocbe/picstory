@@ -1,5 +1,5 @@
 import { Check, ArrowUpRight } from 'lucide-react';
-import { packages, addons, process, business } from '../data/site';
+import { packages, addons, process, business, priceGuide } from '../data/site';
 import { PageIntro, CTA } from '../components/Shared';
 import { useLang } from '../i18n';
 
@@ -21,6 +21,7 @@ export default function Packages() {
           </article>
         ))}
       </div>
+      <div className="price-guide"><span className="eyebrow">{t('PRICE GUIDE')}</span><div className="price-list">{priceGuide.map(([n, v]) => <div className="price-row" key={n}><span>{t(n)}</span><b>{v}</b></div>)}</div><p>{t('Indicative ranges. Your final quote depends on your events, crew and deliverables.')}</p></div>
       <div className="addons"><span className="eyebrow">{t('ADD-ONS & EXTRAS')}</span><div className="addon-list">{addons.map((a) => <span key={a}><Check size={13} />{t(a)}</span>)}</div></div>
       <div className="steps"><span className="eyebrow">{t('HOW IT WORKS')}</span><div className="step-grid">{process.map(([h, d], i) => <div className="step" key={h}><b>0{i + 1}</b><h3>{t(h)}</h3><p>{t(d)}</p></div>)}</div></div>
       <p className="asset-note">These are proposed package structures, not confirmed inclusions or prices. Final packages, deliverables, timelines and rates must be approved by PICSTORY.</p>

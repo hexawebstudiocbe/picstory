@@ -4,14 +4,14 @@ import { portfolio, business } from '../data/site';
 import { PageIntro, CTA, YoutubeIcon } from '../components/Shared';
 import { useLang } from '../i18n';
 
-const filters = ['All', 'Weddings', 'Events', 'Baby & Maternity', 'Outdoor', '360° Views'];
+const filters = ['All', 'Videos', 'Weddings', 'Events', 'Baby & Maternity', 'Outdoor', 'Birthday', 'Puberty', '360° Views'];
 const thumbFallback = (p) => (e) => { if (e.currentTarget.src !== p.fallback) e.currentTarget.src = p.fallback; };
 
 export default function Portfolio() {
   const { t } = useLang();
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
-  const shown = portfolio.filter((p) => filter === 'All' || p.category === filter);
+  const shown = portfolio.filter((p) => filter === 'All' || (filter === 'Videos' ? p.type === 'video' : p.category === filter));
 
   useEffect(() => {
     if (!selected) return;
@@ -25,6 +25,7 @@ export default function Portfolio() {
     <PageIntro kicker="A COLLECTION OF MOMENTS" title={'Stories, seen\n*through our lens.*'} description="A selection of celebrations, connections and little moments we've had the joy of documenting." />
     <section className="portfolio-page section-pad">
       <div className="filter-bar">{filters.map((f) => <button className={filter === f ? 'filter active' : 'filter'} onClick={() => setFilter(f)} key={f}>{t(f)}</button>)}</div>
+      {shown.length === 0 && <p className="empty-note">{t('Coming soon. New stories are being added.')}</p>}
       <div className="gallery-grid video-grid">
         {shown.map((p) => (
           <button className="gallery-card" key={p.id} onClick={() => setSelected(p)} aria-label={`Play: ${p.title}`}>

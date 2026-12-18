@@ -14,7 +14,7 @@ export default function Home() {
       <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1800&q=90" aria-hidden="true"><source src="/hero.mp4" type="video/mp4" /></video>
       <div className="hero-overlay" />
       <div className="hero-copy">
-        <span className="eyebrow">{t('PHOTOGRAPHY · CINEMATOGRAPHY · TIRUPPUR')}</span>
+        <span className="eyebrow">{t('PHOTOGRAPHY · CINEMATOGRAPHY')}</span>
         <h1>{r('Every picture\nholds a *feeling.*')}</h1>
         <p>{t('All types of photo and video services under one roof. Life moves beautifully fast. We are here to help you keep the moments that matter.')}</p>
         <div className="hero-actions">
@@ -80,7 +80,7 @@ export default function Home() {
       <section className="testimonials section-pad">
         <div className="section-heading">
           <div><span className="eyebrow">{t('CLIENT STORIES')}</span><h2>{r('Kind words from\n*our clients.*')}</h2></div>
-          <a className="text-link" href={business.map} target="_blank" rel="noreferrer">{t('Read all reviews on Google')} <ArrowUpRight size={15} /></a>
+          <a className="g-rating" href={business.reviews} target="_blank" rel="noreferrer">{business.rating && <><Star size={16} fill="currentColor" /><b>{business.rating}</b>{business.ratingCount && <small>({business.ratingCount})</small>}<i /></>}<span>{t('Rating & reviews on Google')}</span> <ArrowUpRight size={15} /></a>
         </div>
         <div className="marquee">
           <div className="marquee-track" style={{ '--n': reviews.length }}>
