@@ -29,7 +29,7 @@ export default function Portfolio() {
       <div className="gallery-grid video-grid">
         {shown.map((p) => (
           <button className="gallery-card" key={p.id} onClick={() => setSelected(p)} aria-label={`Play: ${p.title}`}>
-            <img src={p.image} onError={thumbFallback(p)} alt={p.title} loading="lazy" />
+            <img src={p.image} onError={thumbFallback(p)} alt={p.title} loading="lazy" decoding="async" width="1280" height="720" />
             <span className="play"><Play fill="currentColor" size={22} /></span>
             <span className="gallery-caption"><small>{t(p.category)}</small>{t(p.title)}</span>
           </button>

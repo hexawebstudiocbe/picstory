@@ -11,7 +11,7 @@ export default function About() {
   return <>
     <PageIntro kicker="THE PEOPLE BEHIND THE PICTURES" title={'A love for stories.\n*A life behind the lens.*'} description="At PICSTORY, we believe the most meaningful photographs do more than show how a moment looked. They bring back how it felt." />
     <section className="about-feature">
-      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1500&q=85" alt="" />
+      <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=72" alt="" loading="lazy" decoding="async" width="720" height="540" />
       <div>
         <span className="eyebrow">{t('OUR STORY · SINCE 2015')}</span>
         <h2>{r('Rooted in passion.\n*Driven by people.*')}</h2>

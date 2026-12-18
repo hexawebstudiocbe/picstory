@@ -11,7 +11,7 @@ export default function Home() {
   const [reviews] = useState(() => [...testimonials].sort(() => Math.random() - 0.5));
   return <>
     <section className="hero">
-      <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1800&q=90" aria-hidden="true"><source src="/hero.mp4" type="video/mp4" /></video>
+      <video className="hero-video" autoPlay muted loop playsInline preload="auto" poster="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1600&q=70" aria-hidden="true"><source src="/hero.mp4" type="video/mp4" /></video>
       <div className="hero-overlay" />
       <div className="hero-copy">
         <span className="eyebrow">{t('PHOTOGRAPHY · CINEMATOGRAPHY')}</span>
@@ -44,7 +44,7 @@ export default function Home() {
       <div className="service-grid">
         {services.slice(0, 4).map((s, i) => (
           <Link to="/services" className="service-card" key={s.title}>
-            <div className="service-image"><img src={s.image} alt={t(s.title)} /><span>0{i + 1}</span></div>
+            <div className="service-image"><img src={s.image} alt={t(s.title)} loading="lazy" decoding="async" width="720" height="540" /><span>0{i + 1}</span></div>
             <h3>{t(s.title)}<ArrowUpRight size={16} /></h3>
             <p>{t(s.desc)}</p>
           </Link>
@@ -60,14 +60,14 @@ export default function Home() {
       <div className="preview-grid">
         {portfolio.slice(0, 3).map((p, i) => (
           <Link to="/portfolio" className={`preview-item preview-${i + 1}`} key={p.title}>
-            <img src={p.image} onError={(e) => { e.currentTarget.src = p.fallback; }} alt={t(p.title)} /><span>{t(p.category)} / {t(p.title)}</span>
+            <img loading="lazy" decoding="async" width="1280" height="720" src={p.image} onError={(e) => { e.currentTarget.src = p.fallback; }} alt={t(p.title)} /><span>{t(p.category)} / {t(p.title)}</span>
           </Link>
         ))}
       </div>
     </section>
 
     <section className="promise section-pad">
-      <div className="promise-image"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=85" alt="" /></div>
+      <div className="promise-image"><img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=72" alt="" loading="lazy" decoding="async" width="720" height="540" /></div>
       <div className="promise-copy">
         <span className="eyebrow">{t('THE PICSTORY APPROACH')}</span>
         <h2>{r('Present in the moment.\n*Thoughtful behind the lens.*')}</h2>

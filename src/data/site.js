@@ -5,12 +5,12 @@ export const business = {
 };
 // Replace these sample image URLs with the client's approved photographs before launch.
 export const services = [
-  { title: 'Wedding Photography', ta: 'திருமண புகைப்படம்', desc: 'Honest, heartfelt frames from every part of your celebration.', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85' },
-  { title: 'Wedding Films', ta: 'திருமண வீடியோ', desc: 'Your day, told through a beautifully crafted film.', image: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85' },
-  { title: 'Pre-wedding', ta: 'திருமணத்திற்கு முந்தைய படப்பிடிப்பு', desc: 'A relaxed session that tells your story together.', image: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1000&q=85' },
-  { title: 'Maternity & Baby', ta: 'மகப்பேறு மற்றும் குழந்தைகள்', desc: 'The little details and big feelings worth keeping.', image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85' },
-  { title: 'Events & Celebrations', ta: 'நிகழ்வுகள்', desc: 'People, energy and moments as they naturally unfold.', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85' },
-  { title: 'Portraits & Lifestyle', ta: 'போர்ட்ரெய்ட் புகைப்படம்', desc: 'Thoughtful portraits with personality and feeling.', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85' }
+  { title: 'Wedding Photography', ta: 'திருமண புகைப்படம்', desc: 'Honest, heartfelt frames from every part of your celebration.', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=720&q=72' },
+  { title: 'Wedding Films', ta: 'திருமண வீடியோ', desc: 'Your day, told through a beautifully crafted film.', image: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=720&q=72' },
+  { title: 'Pre-wedding', ta: 'திருமணத்திற்கு முந்தைய படப்பிடிப்பு', desc: 'A relaxed session that tells your story together.', image: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=720&q=72' },
+  { title: 'Maternity & Baby', ta: 'மகப்பேறு மற்றும் குழந்தைகள்', desc: 'The little details and big feelings worth keeping.', image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=720&q=72' },
+  { title: 'Events & Celebrations', ta: 'நிகழ்வுகள்', desc: 'People, energy and moments as they naturally unfold.', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=720&q=72' },
+  { title: 'Portraits & Lifestyle', ta: 'போர்ட்ரெய்ட் புகைப்படம்', desc: 'Thoughtful portraits with personality and feeling.', image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=720&q=72' }
 ];
 // Videos from the PICSTORY YouTube channel (youtube.com/@thisispicstory). Add a new one: { id: 'YOUTUBE_VIDEO_ID', title, category }.
 const yt = [

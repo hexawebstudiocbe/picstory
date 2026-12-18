@@ -11,7 +11,7 @@ export default function Services() {
     <section className="all-services section-pad">
       {services.map((s, i) => (
         <article className="service-row" key={s.title} id={s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}>
-          <div className="service-row-image"><img src={s.image} alt={t(s.title)} /></div>
+          <div className="service-row-image"><img src={s.image} alt={t(s.title)} loading="lazy" decoding="async" width="720" height="540" /></div>
           <div className="service-row-copy">
             <span className="eyebrow">{t('SERVICE')} 0{i + 1}</span>
             <h2>{t(s.title)}</h2>
